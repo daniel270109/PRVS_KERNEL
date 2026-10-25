@@ -1,0 +1,37 @@
+[
+  {
+    "file": "src/kernel/init/boot/main.c",
+    "arguments": [
+      "/usr/bin/clang",
+      "-O3",
+      "-g",
+      "-flto",
+      "-march=x86-64-v3",
+      "-ffreestanding",
+      "-fstack-protector-strong",
+      "-fomit-frame-pointer",
+      "-fno-plt",
+      "-falign-functions=32",
+      "-falign-loops=32",
+      "-finline-functions",
+      "-fno-asynchronous-unwind-tables",
+      "-mno-red-zone",
+      "-mcmodel=kernel",
+      "-fno-pic",
+      "-fno-pie",
+      "-mstack-protector-guard=tls",
+      "-mstack-protector-guard-reg=gs",
+      "-mstack-protector-guard-offset=8",
+      "-I",
+      "src/include",
+      "-I",
+      "src/acpi/uACPI/include",
+      "-c",
+      "src/kernel/init/boot/main.c",
+      "-o",
+      "build/obj/kernel/init/boot/main.o"
+    ],
+    "directory": "/home/danielh/Projekte/prv_kernel",
+    "output": "build/obj/kernel/init/boot/main.o"
+  }
+]

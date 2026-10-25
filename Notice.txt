@@ -1,0 +1,61 @@
++++++++++++++++++++++++++++ PRVS KERNEL +++++++++++++++++++++++++++
+Ordner:
+ - "src": Quellcode des Kernels
+    - "arch": Eigenständiger architekturabhängiger Kernel
+      - "amd64": Kernel für die AMD/Intel Architektur
+    - rest: Architekturunabhängiger Code
+    - "include": Öffentliche Header nach selber Struktur
+ - "build": Build Objekte des Kernels
+ - os.iso: Kernel als ISO
+
+++++++ PRINZIP ++++++
+Unter dem "arch" Ordner liegen Module die frei verwendet werden
+im Kernelcode. Der eigentliche Kernel liegt im "arch" Ordner und
+steuert diese Module an bzw verwendet sie
+
+Dadurch werden sich teuere Abstraktionsschichten erspart, was
+zu einer besseren Performance beiträgt.
+
+++++++ CHANGELOG ++++++
+30.08.26 18:30          Kernel gestartet
+
+
+
+++++++ ZIELE ++++++
+Extrem gute Performance auf echter Hardware
+
+
+###### TEMP ######
+MAP[0]: base=0x0 length=0x1000 end=0x1000 type=5
+MAP[1]: base=0x1000 length=0x86000 end=0x87000 type=0
+MAP[2]: base=0x87000 length=0x1000 end=0x88000 type=5
+MAP[3]: base=0x88000 length=0x18000 end=0xA0000 type=0
+MAP[4]: base=0x100000 length=0x700000 end=0x800000 type=0
+MAP[5]: base=0x800000 length=0x8000 end=0x808000 type=3
+MAP[6]: base=0x808000 length=0x3000 end=0x80B000 type=0
+MAP[7]: base=0x80B000 length=0x1000 end=0x80C000 type=3
+MAP[8]: base=0x80C000 length=0x4000 end=0x810000 type=0
+MAP[9]: base=0x810000 length=0xF0000 end=0x900000 type=3
+MAP[10]: base=0x900000 length=0xE80000 end=0x1780000 type=5
+MAP[11]: base=0x1780000 length=0x7889D000 end=0x7A01D000 type=0
+MAP[12]: base=0x7A01D000 length=0x9000 end=0x7A026000 type=6
+MAP[13]: base=0x7A026000 length=0x1F38000 end=0x7BF5E000 type=0
+MAP[14]: base=0x7BF5E000 length=0x20000 end=0x7BF7E000 type=5
+MAP[15]: base=0x7BF7E000 length=0x1000 end=0x7BF7F000 type=0
+MAP[16]: base=0x7BF7F000 length=0xF000 end=0x7BF8E000 type=5
+MAP[17]: base=0x7BF8E000 length=0x7000 end=0x7BF95000 type=0
+MAP[18]: base=0x7BF95000 length=0x1C000 end=0x7BFB1000 type=5
+MAP[19]: base=0x7BFB1000 length=0x20E3000 end=0x7E094000 type=0
+MAP[20]: base=0x7E094000 length=0x1859000 end=0x7F8ED000 type=5
+MAP[21]: base=0x7F8ED000 length=0x100000 end=0x7F9ED000 type=1
+MAP[22]: base=0x7F9ED000 length=0x100000 end=0x7FAED000 type=1
+MAP[23]: base=0x7FAED000 length=0x80000 end=0x7FB6D000 type=1
+MAP[24]: base=0x7FB6D000 length=0x12000 end=0x7FB7F000 type=2
+MAP[25]: base=0x7FB7F000 length=0x80000 end=0x7FBFF000 type=3
+MAP[26]: base=0x7FBFF000 length=0x341000 end=0x7FF40000 type=5
+MAP[27]: base=0x7FF40000 length=0x20000 end=0x7FF60000 type=1
+MAP[28]: base=0x7FF60000 length=0xA0000 end=0x80000000 type=3
+MAP[29]: base=0x80000000 length=0x3E8000 end=0x803E8000 type=7
+MAP[30]: base=0xE0000000 length=0x10000000 end=0xF0000000 type=1
+MAP[31]: base=0xFEFFC000 length=0x4000 end=0xFF000000 type=1
+MAP[32]: base=0x100000000 length=0x80000000 end=0x180000000 type=0
