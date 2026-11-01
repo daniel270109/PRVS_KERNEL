@@ -42,11 +42,19 @@
  * Stimmt Punkt 2 wird ein Standardtreiber geladen
  * Stimmt Punkt 3 wird der Standardtreiber durch den externen abgelöst, sofern Punkt 4 und 5 wahr sind. 
  *
+ * Hat ein Treiber nicht genug Platz auf der Disk, so wird er nicht geladen.
+ * 
  * 25.10.26 */
 
 // IDs der einzelnen Hardware Treiber
 // Jeder dieser IDs ist ein eigener Funktionspointer Index zum Treiber
 // Hier sollte auch ein neuer Treiber für ein Neues gerät eingetragen werden
+
+#include <stdbool.h>
+#include <stdint.h>
+
+// Gibt an wie viele Treiberklassen es gibt
+#define DRVMAN_N_DRIVERS    6
 
 // HDA ID
 #define DRIVER_ID_HDA       0
@@ -66,4 +74,22 @@
 // SATA ID
 #define DRIVER_ID_SATA      5
 
+// Standard Driver Entry
+typedef bool(*drv_init)(void* params);
 
+// Default Device Information
+struct {
+    uint64_t  drv_data[8];      // Treiber Daten (von Treiber definiert wie was aufgeteilt ist, drvman ignoriert das hier)
+    uintptr_t mmio_wnd;         // MMIO Fenster des Gerätes (gecastet auf MHHDM)
+    uint32_t  io_addr;          // I/O Adresse des Gerätes (nur für x64, auf arm ignorieren)
+    bool      has_io;           // Besitzt das Gerät eine I/O Adresse
+    bool      has_mmio;         // Besitzt das Gerät eine MMIO Adresse
+    bool      dev_en;           // Ist das Gerät deaktiviert
+    
+} drvman_dev;
+
+/**
+ * @brief Std-Load INIT
+ * @note Lädt den Standardtreiber
+ * @warning Das Gerät welches geladen werden soll muss nicht in einen definierten zustand sein
+ * @param devinfo  */
