@@ -29,3 +29,4 @@ struct pcidev {
     uintptr_t    capabilities_ptr; // Capabilities Pointer
     uint8_t      min_grant;        // Minimum Grant
     uint8_t      max_latency;      // Maximum Latency
+};
