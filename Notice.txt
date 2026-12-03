@@ -1,3 +1,8 @@
+HINWEIS / WARNING
+Diese Datei trägt absolut NICHTS zum Kernel bei und ist nur eine Notiz für mich selbst. Unter anderen sind hier ältere ideen und die QEMU OVMF MemoryMap gepsiechert..
+Die MemoryMap brauche ich ab und zu wenn ich eine Fault habe und einen Allokator dahinter vermute.
+Ignortiert diese Datei einfach, löscht sie oder bearbeitet sie. Ist mir komplett egal. Habe sowieso eine kopie auf mein Rechner davon.
+
 +++++++++++++++++++++++++++ PRVS KERNEL +++++++++++++++++++++++++++
 Ordner:
  - "src": Quellcode des Kernels
